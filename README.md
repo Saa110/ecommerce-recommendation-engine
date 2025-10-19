@@ -49,7 +49,7 @@ The E-Commerce Product Recommendation Engine is designed to analyze customer beh
 ## Getting Started
 1. **Clone the repository**:
    ```
-   git clone <repository-url>
+   git clone [<repository-url>](https://github.com/Saa110/ecommerce-recommendation-engine.git)
    ```
 
 2. **Build the project**:
