@@ -1,0 +1,17 @@
+@startuml
+actor User
+participant "Recommendation Service" as RS
+participant "Product Catalog" as PC
+participant "User Database" as UD
+participant "Recommendation Algorithm" as RA
+
+User -> RS : Request product recommendations
+RS -> UD : Retrieve user profile and purchase history
+UD --> RS : Return user data
+RS -> RA : Generate recommendations based on user data
+RA --> RS : Return recommended products
+RS -> PC : Fetch product details for recommendations
+PC --> RS : Return product details
+RS --> User : Provide product recommendations
+
+@enduml

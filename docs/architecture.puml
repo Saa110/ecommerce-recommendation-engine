@@ -1,0 +1,99 @@
+@startuml
+package "Customer Management System" {
+    class User {
+        +userId: String
+        +purchaseHistory: LinkedList<Purchase>
+        +preferences: List<String>
+        +ratings: Map<String, Integer>
+        +getUserProfile(): User
+        +updatePreferences(): void
+    }
+
+    class Purchase {
+        +userId: String
+        +productId: String
+        +purchaseDate: Date
+        +getPurchaseDetails(): Purchase
+    }
+
+    class Recommendation {
+        +recommendedProduct: Product
+        +rationale: String
+        +getRecommendationDetails(): Recommendation
+    }
+}
+
+package "Product Catalog Management" {
+    class Product {
+        +productId: String
+        +name: String
+        +category: String
+        +price: double
+        +getProductDetails(): Product
+    }
+
+    class BinarySearchTree {
+        +insert(product: Product): void
+        +delete(productId: String): void
+        +search(productId: String): Product
+    }
+
+    class Trie {
+        +insert(productName: String): void
+        +search(productName: String): List<Product>
+    }
+}
+
+package "Recommendation Algorithms" {
+    class CollaborativeFilter {
+        +findSimilarCustomers(userId: String): List<User>
+        +recommendProducts(userId: String): List<Product>
+    }
+
+    class ContentBasedFilter {
+        +recommendSimilarProducts(productId: String): List<Product>
+    }
+
+    class HybridRecommender {
+        +combineRecommendations(userId: String): List<Product>
+    }
+}
+
+package "Data Access Layer" {
+    class UserDao {
+        +getUserById(userId: String): User
+        +updateUserPreferences(userId: String, preferences: List<String>): void
+    }
+
+    class ProductDao {
+        +getProductById(productId: String): Product
+        +searchProducts(query: String): List<Product>
+    }
+}
+
+package "Utility Classes" {
+    class CacheManager {
+        +getCachedData(key: String): Object
+        +cacheData(key: String, value: Object): void
+    }
+
+    class ConcurrencyManager {
+        +executeInParallel(tasks: List<Runnable>): void
+    }
+}
+
+User --> Purchase
+User --> Recommendation
+Product --> Purchase
+BinarySearchTree --> Product
+Trie --> Product
+CollaborativeFilter --> User
+ContentBasedFilter --> Product
+HybridRecommender --> CollaborativeFilter
+HybridRecommender --> ContentBasedFilter
+UserDao --> User
+ProductDao --> Product
+CacheManager --> User
+CacheManager --> Product
+ConcurrencyManager --> Recommendation
+@enduml
